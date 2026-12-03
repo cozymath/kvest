@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: властивості функції за графіком (24 питання)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1f2a44; --muted:#6b7692; --line:#e3e8f2;
+  --accent:#3b5bdb; --accent-soft:#e8edff; --ok:#2b9348; --ok-soft:#e3f6e8; --bad:#d6336c; --bad-soft:#fde8ef;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:28px;margin:8px 0 6px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+.rules{background:var(--accent-soft);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.rules b{color:var(--accent)}
+.progress{position:sticky;top:0;z-index:5;background:rgba(245,247,251,.95);backdrop-filter:blur(4px);padding:10px 0 12px;margin-bottom:6px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.ptext{font-size:14px;color:var(--muted);margin-top:6px;font-weight:600}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(31,42,68,.04)}
+.gtitle{font-weight:800;font-size:18px;margin:0 0 12px;color:var(--accent)}
+.gbody{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.gfig{flex:0 0 auto;max-width:100%;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+.gfig svg{display:block;max-width:100%;height:auto}
+.qs{flex:1 1 300px;min-width:260px}
+.q{border-radius:12px;padding:10px 12px 12px;margin-bottom:10px;border:2px solid transparent}
+.q.right{background:var(--ok-soft);border-color:#b7e4c3}
+.q.wrong{background:var(--bad-soft);border-color:#f6b8cd}
+.qtext{font-weight:700;margin-bottom:8px}
+.qnum{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;margin-right:6px}
+.q.right .qnum{background:var(--ok)} .q.wrong .qnum{background:var(--bad)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;font-size:16px;transition:.15s}
+.opt label b{color:var(--muted);font-weight:800;min-width:18px}
+.opt label:hover{border-color:#aab8f2}
+.opt input:checked+label{border-color:var(--accent);background:var(--accent-soft)}
+.opt input:focus-visible+label{outline:3px solid #aab8f2}
+.q.wrong .opt input:checked+label{border-color:var(--bad);background:#fff}
+.q.right .opt input:checked+label{border-color:var(--ok);background:#fff}
+.done .opt label{cursor:default}
+.actions{text-align:center;margin-top:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 28px;cursor:pointer;font-size:17px}
+.primary{background:var(--accent);color:#fff}
+.primary:hover{background:#2f4bc2}
+.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.warn{color:var(--bad);font-weight:700;margin-top:10px;min-height:22px}
+.result{display:none;background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:22px;margin-top:24px;text-align:center}
+.result.show{display:block}
+.rtitle{font-size:22px;font-weight:800;margin:0 0 14px}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.stat{min-width:150px;padding:14px 18px;border-radius:14px}
+.stat .n{font-size:40px;font-weight:800;line-height:1}
+.stat .l{font-size:14px;font-weight:700;margin-top:4px}
+.stat.g{background:var(--ok-soft);color:var(--ok)} .stat.r{background:var(--bad-soft);color:var(--bad)} .stat.t{background:var(--accent-soft);color:var(--accent)}
+.errs{margin:6px 0 16px}
+.errs p{margin:0 0 8px;font-weight:700}
+.chip{display:inline-block;margin:3px;padding:6px 14px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font-weight:800;text-decoration:none;border:2px solid #f6b8cd;cursor:pointer}
+.chip:hover{background:#fbd3e1}
+.exp{margin-top:10px;font-size:15px;line-height:1.45;background:#fff;border-radius:8px;padding:8px 12px;color:var(--ink)}
+.exp b{color:var(--ok)}
+.perfect{color:var(--ok);font-weight:800;font-size:18px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Властивості функції за графіком</h1>
+  <div class="progress"><div class="bar"><i id="barfill"></i></div><div class="ptext" id="ptext">Відповіли на 0 з 24</div></div>
+  <div id="test"></div>
+  <div class="actions" id="actions">
+    <button class="primary" id="finish">Завершити тест</button>
+    <div class="warn" id="warn"></div>
+  </div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const M = s => s.replace(/-/g,'−'); // справжній мінус
+
+// Перший варіант відповіді в кожному питанні — правильний (при показі варіанти перемішуються)
+const graphs = [
+  { xr:[-5,3], yr:[-5,6], dom:[-4,2], f:x=>(x+1)*(x+1)-4,
+    qs:[
+      { t:'Знайдіть нулі функції.', o:['−3 і 1','−1 і 3','−4 і 2','−1'], e:'Нулі функції — це абсциси точок, у яких графік перетинає вісь Ox. Тут це x = −3 і x = 1.' },
+      { t:'Вкажіть проміжок спадання функції.', o:['[−4; −1]','[−1; 2]','[−4; 2]','[−3; 1]'], e:'Від лівого кінця графік іде вниз до вершини (−1; −4), тому функція спадає на [−4; −1].' },
+      { t:'Яке найменше значення набуває функція?', o:['−4','5','−1','−3'], e:'Найнижча точка графіка — вершина (−1; −4), тому найменше значення дорівнює −4.' }
+    ]},
+  { xr:[-6,2], yr:[-6,5], dom:[-5,1], f:x=>-(x+2)*(x+2)+4,
+    qs:[
+      { t:'Знайдіть нулі функції.', o:['−4 і 0','−2 і 2','−4','−5 і 1'], e:'Графік перетинає вісь Ox у точках x = −4 і x = 0.' },
+      { t:'Вкажіть проміжок зростання функції.', o:['[−5; −2]','[−2; 1]','[−5; 1]','[−4; 0]'], e:'Функція зростає від лівого кінця до вершини (−2; 4), тобто на [−5; −2].' },
+      { t:'При якому значенні x функція набуває найбільшого значення?', o:['−2','4','0','−5'], e:'Найвища точка графіка — вершина (−2; 4). Найбільшого значення функція набуває при x = −2 (саме значення дорівнює 4).' }
+    ]},
+  { xr:[-1,7], yr:[-1,7], dom:[1,6], f:x=>6/x,
+    qs:[
+      { t:'Скільки нулів має функція?', o:['жодного','один','два','безліч'], e:'Графік не перетинає вісь Ox: усі значення y лежать між 1 і 6, тому нулів немає.' },
+      { t:'Вкажіть проміжок спадання функції.', o:['[1; 6]','[1; 3]','[3; 6]','функція зростає на [1; 6]'], e:'Графік іде вниз зліва направо на всій області визначення, тому функція спадає на [1; 6].' },
+      { t:'Яке найбільше значення набуває функція?', o:['6','1','3','2'], e:'Найвища точка — лівий кінець графіка (1; 6), тому найбільше значення дорівнює 6.' }
+    ]},
+  { xr:[-5,5], yr:[-3,3], dom:[-4,4], f:x=>Math.abs(x)-2,
+    qs:[
+      { t:'Знайдіть нулі функції.', o:['−2 і 2','2','−4 і 4','0'], e:'Графік перетинає вісь Ox у точках x = −2 і x = 2.' },
+      { t:'Вкажіть проміжок зростання функції.', o:['[0; 4]','[−4; 0]','[−2; 2]','[−4; 4]'], e:'Від вершини (0; −2) графік іде вгору, тому функція зростає на [0; 4].' },
+      { t:'Чому дорівнює значення функції в точці x = −4?', o:['2','−4','−2','4'], e:'Знайдіть на графіку точку з абсцисою −4 (лівий кінець): її ордината дорівнює 2, тому значення функції в цій точці 2.' }
+    ]},
+  { xr:[-2,9], yr:[-2,3], dom:[-1,8], f:x=>2-Math.sqrt(x+1),
+    qs:[
+      { t:'Знайдіть нуль функції.', o:['3','−1','8','2'], e:'Графік перетинає вісь Ox в одній точці, x = 3.' },
+      { t:'Вкажіть проміжок спадання функції.', o:['[−1; 8]','[−1; 3]','[3; 8]','функція зростає на [−1; 8]'], e:'Графік іде вниз від точки (−1; 2) до точки (8; −1), тому функція спадає на всьому проміжку [−1; 8].' },
+      { t:'Укажіть область значень функції.', o:['[−1; 2]','[−1; 8]','[0; 3]','[2; 8]'], e:'Найвища точка графіка (−1; 2), найнижча (8; −1). Значення y заповнюють проміжок [−1; 2].' }
+    ]},
+  { xr:[-6,6], yr:[-3,3], pts:[[-5,2],[-3,-2],[-1,-2],[1,2],[3,2],[5,0]],
+    qs:[
+      { t:'Знайдіть нулі функції.', o:['−4; 0; 5','−4; 0; 4','−3; 1; 5','−5; −3; 3'], e:'Графік перетинає вісь Ox у точках −4 і 0, а правий кінець (5; 0) лежить на осі. Нулі: −4; 0; 5.' },
+      { t:'Вкажіть проміжок зростання функції.', o:['[−1; 1]','[−3; 1]','[−5; −3]','[1; 3]'], e:'Функція зростає лише на відрізку [−1; 1].' },
+      { t:'На якому проміжку функція набуває найменшого значення?', o:['[−3; −1]','[1; 3]','[−5; −3]','[3; 5]'], e:'Найменше значення дорівнює −2. Графік має це значення на горизонтальному відрізку [−3; −1].' }
+    ]},
+  { xr:[-5,6], yr:[-3,4], pts:[[-4,-2],[-2,2],[1,-1],[3,-1],[5,1]],
+    qs:[
+      { t:'Знайдіть нулі функції.', o:['−3; 0; 4','−4; 1; 5','−2; 1; 3','−3; 0; 3'], e:'Графік перетинає вісь Ox у точках x = −3, x = 0 і x = 4.' },
+      { t:'При яких значеннях x функція набуває додатних значень?', o:['(−3; 0) і (4; 5]','(−4; −3) і (0; 4)','(−3; 0) і (3; 5]','[−2; 1]'], e:'Додатні значення там, де графік лежить вище за вісь Ox: між −3 і 0, а також від 4 до правого кінця 5 (кінець включено).' },
+      { t:'Вкажіть проміжок спадання функції.', o:['[−2; 1]','[−2; 3]','[−4; −2]','[1; 3]'], e:'Графік іде вниз на відрізку [−2; 1]. На відрізку [1; 3] графік горизонтальний: там функція стала, а не спадає.' }
+    ]},
+  { xr:[-6,6], yr:[-4,4], pts:[[-5,0],[-3,3],[-1,-3],[1,3],[3,-3],[5,0]],
+    qs:[
+      { t:'Скільки нулів має функція?', o:['5','3','4','6'], e:'Нулі: x = −5 (лівий кінець лежить на осі), −2, 0, 2 і x = 5 (правий кінець). Усього 5.' },
+      { t:'Вкажіть проміжки спадання функції.', o:['[−3; −1] і [1; 3]','[−5; −3] і [−1; 1]','[−3; 1]','[−1; 3]'], e:'Графік іде вниз на відрізках [−3; −1] і [1; 3].' },
+      { t:'У скількох точках функція набуває найбільшого значення?', o:['2','1','3','4'], e:'Найбільше значення 3 графік має в двох точках: x = −3 і x = 1.' }
+    ]}
+];
+const EXPL = graphs.flatMap(g=>g.qs.map(q=>q.e));
+const TOTAL = graphs.reduce((s,g)=>s+g.qs.length,0);
+const L = ['А','Б','В','Г'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function drawGraph(g){
+  const c=28, m=22;
+  const [x0,x1]=g.xr,[y0,y1]=g.yr;
+  const W=(x1-x0)*c+2*m, H=(y1-y0)*c+2*m;
+  const X=x=>m+(x-x0)*c, Y=y=>m+(y1-y)*c;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Графік функції">`;
+  s+=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  for(let x=x0;x<=x1;x++) s+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#dfe5f1" stroke-width="1"/>`;
+  for(let y=y0;y<=y1;y++) s+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#dfe5f1" stroke-width="1"/>`;
+  // осі
+  s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)+6}" y2="${Y(0)}" stroke="#1f2a44" stroke-width="1.8"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)-6}" stroke="#1f2a44" stroke-width="1.8"/>`;
+  s+=`<polygon points="${X(x1)+10},${Y(0)} ${X(x1)+2},${Y(0)-4} ${X(x1)+2},${Y(0)+4}" fill="#1f2a44"/>`;
+  s+=`<polygon points="${X(0)},${Y(y1)-10} ${X(0)-4},${Y(y1)-2} ${X(0)+4},${Y(y1)-2}" fill="#1f2a44"/>`;
+  s+=`<text x="${X(x1)+4}" y="${Y(0)-8}" font-family="Georgia,'Times New Roman',serif" font-size="18" font-style="italic" fill="#1f2a44">x</text>`;
+  s+=`<text x="${X(0)+8}" y="${Y(y1)-3}" font-family="Georgia,'Times New Roman',serif" font-size="18" font-style="italic" fill="#1f2a44">y</text>`;
+  // крива
+  let pts=[];
+  if(g.pts){ pts=g.pts; }
+  else { const [a,b]=g.dom; const n=Math.round((b-a)*60); for(let i=0;i<=n;i++){const x=a+(b-a)*i/n; pts.push([x,g.f(x)]);} }
+  const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(2)+' '+Y(p[1]).toFixed(2)).join(' ');
+  s+=`<path d="${d}" fill="none" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const e1=pts[0], e2=pts[pts.length-1];
+  [e1,e2].forEach(p=>{ s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#3b5bdb" stroke="#fff" stroke-width="1.5"/>`; });
+  // підписи на осях малюємо поверх графіка, з білим обрисом, щоб цифри завжди читалися
+  const txt='font-size="12" fill="#1f2a44" font-weight="800" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+  for(let x=x0;x<=x1;x++){ if(x===0) continue; s+=`<text x="${X(x)}" y="${Y(0)+15}" text-anchor="middle" ${txt}>${M(String(x))}</text>`; }
+  for(let y=y0;y<=y1;y++){ if(y===0) continue; s+=`<text x="${X(0)-6}" y="${Y(y)+4}" text-anchor="end" ${txt}>${M(String(y))}</text>`; }
+  s+=`<text x="${X(0)-6}" y="${Y(0)+15}" text-anchor="end" ${txt}>0</text>`;
+  s+='</svg>';
+  return s;
+}
+
+let finished=false;
+
+function build(){
+  finished=false;
+  const root=document.getElementById('test');
+  root.className='';
+  let n=0, html='';
+  graphs.forEach((g,gi)=>{
+    html+=`<section class="gcard"><h2 class="gtitle">Графік функції №${gi+1}</h2><div class="gbody"><div class="gfig">${drawGraph(g)}</div><div class="qs">`;
+    g.qs.forEach(q=>{
+      n++;
+      const opts=shuffle(q.o.map((t,i)=>({t:M(t),ok:i===0})));
+      html+=`<div class="q" id="q${n}" data-n="${n}"><div class="qtext"><span class="qnum">${n}</span>${q.t}</div><div class="opts">`;
+      opts.forEach((o,i)=>{
+        html+=`<div class="opt"><input type="radio" name="q${n}" id="q${n}o${i}" data-ok="${o.ok?1:0}"><label for="q${n}o${i}"><b>${L[i]}</b><span>${o.t}</span></label></div>`;
+      });
+      html+='</div></div>';
+    });
+    html+='</div></div></section>';
+  });
+  root.innerHTML=html;
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',updateProgress));
+  document.getElementById('result').className='result';
+  document.getElementById('result').innerHTML='';
+  document.getElementById('actions').style.display='';
+  document.getElementById('warn').textContent='';
+  updateProgress();
+}
+
+function answered(){
+  let c=0; for(let n=1;n<=TOTAL;n++){ if(document.querySelector(`input[name="q${n}"]:checked`)) c++; } return c;
+}
+function updateProgress(){
+  const a=answered();
+  document.getElementById('barfill').style.width=(a/TOTAL*100)+'%';
+  document.getElementById('ptext').textContent=`Відповіли на ${a} з ${TOTAL}`;
+}
+
+function finish(){
+  const missing=[];
+  for(let n=1;n<=TOTAL;n++){ if(!document.querySelector(`input[name="q${n}"]:checked`)) missing.push(n); }
+  const warn=document.getElementById('warn');
+  if(missing.length){
+    warn.textContent='Ще немає відповіді на питання: '+missing.map(n=>'№'+n).join(', ');
+    document.getElementById('q'+missing[0]).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  warn.textContent='';
+  finished=true;
+  let right=0; const wrong=[];
+  for(let n=1;n<=TOTAL;n++){
+    const ch=document.querySelector(`input[name="q${n}"]:checked`);
+    const box=document.getElementById('q'+n);
+    if(ch.dataset.ok==='1'){ right++; box.classList.add('right'); } else { wrong.push(n); box.classList.add('wrong'); }
+    const good=box.querySelector('input[data-ok="1"]').nextElementSibling;
+    const ex=document.createElement('div'); ex.className='exp';
+    ex.innerHTML='<b>Правильна відповідь: '+good.querySelector('b').textContent+' — '+good.querySelector('span').textContent+'.</b> '+EXPL[n-1];
+    box.appendChild(ex);
+  }
+  document.querySelectorAll('#test input').forEach(i=>i.disabled=true);
+  document.getElementById('test').classList.add('done');
+  document.getElementById('actions').style.display='none';
+  const res=document.getElementById('result');
+  let h=`<h2 class="rtitle">Результат тесту</h2><div class="stats">
+    <div class="stat g"><div class="n">${right}</div><div class="l">правильних</div></div>
+    <div class="stat r"><div class="n">${wrong.length}</div><div class="l">неправильних</div></div>
+    <div class="stat t"><div class="n">${right}/${TOTAL}</div><div class="l">загальний результат</div></div></div>`;
+  if(wrong.length){
+    h+=`<div class="errs"><p>Помилки у питаннях:</p>${wrong.map(n=>`<a class="chip" data-go="${n}">№${n}</a>`).join('')}</div>`;
+  } else {
+    h+=`<div class="perfect">Помилок немає — чудова робота!</div>`;
+  }
+  h+=`<button class="ghost" id="again">Пройти ще раз</button>`;
+  res.innerHTML=h; res.className='result show';
+  res.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{
+    document.getElementById('q'+a.dataset.go).scrollIntoView({behavior:'smooth',block:'center'});
+  }));
+  document.getElementById('again').addEventListener('click',()=>{ build(); window.scrollTo({top:0,behavior:'smooth'}); });
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.getElementById('finish').addEventListener('click',finish);
+build();
+</script>
+</body>
+</html>
