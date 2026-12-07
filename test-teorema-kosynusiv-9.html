@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест: Теорема косинусів, 9 клас</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#1d2333;--mut:#667089;--line:#dde0ec;--acc:#4f46e5;--accbg:#eeedff;--ok:#15803d;--okbg:#e7f6ec;--bad:#b91c1c;--badbg:#fdeaea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1e2a;--ink:#eceef6;--mut:#9aa2b8;--line:#30344a;--acc:#8b85ff;--accbg:#27264a;--ok:#4ade80;--okbg:#13301f;--bad:#f87171;--badbg:#3a1a1d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0}h2{font-size:1.15rem;margin:28px 0 4px}p.hint{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.q.ok{border-color:var(--ok);background:var(--okbg)}.q.bad{border-color:var(--bad);background:var(--badbg)}
+.num{font-weight:700;color:var(--acc);font-size:.85rem}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg);font-weight:600}
+button:disabled{cursor:default}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.steps{display:grid;gap:8px;margin-top:10px}.steps button{text-align:left}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--accbg);border-radius:12px;padding:12px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pairs button{position:relative;padding:18px 8px;overflow-x:auto}
+.pairs button.sel{border-style:dashed;border-color:var(--acc)}.tag{position:absolute;top:2px;right:7px;font-size:.75rem;font-weight:700;color:var(--acc)}
+.pairs button.paired{background:var(--accbg);border-color:var(--acc)}.pairs button.ok{background:var(--okbg);border-color:var(--ok)}.pairs button.bad{background:var(--badbg);border-color:var(--bad)}
+.flash{width:100%;min-height:150px;font-size:1.1rem;border-width:2px;border-color:var(--acc)}
+.flash.back{background:var(--accbg)}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.main{display:block;width:100%;margin-top:22px;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.main{color:#12141c}}
+#msg{color:var(--bad);text-align:center;min-height:1.5em}
+#result{display:none;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px;margin-top:16px;text-align:center}
+.score{font-size:2.2rem;font-weight:800}.code{font-size:1.7rem;font-weight:800;letter-spacing:.12em;color:var(--acc);overflow-wrap:anywhere}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+svg.circ{display:block;width:100%;max-width:340px;margin:8px auto 0;touch-action:manipulation}svg.circ text{fill:var(--ink);font-size:16px;font-weight:600}
+.dot{cursor:pointer}.info{background:var(--accbg);border-radius:12px;padding:12px;margin-top:8px;min-height:92px;text-align:center}
+.solbtn{margin-top:10px;width:100%;font-weight:600;color:var(--acc)}
+.pad{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.pad[hidden]{display:none}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line);align-items:center}
+.tb button{min-height:40px;padding:6px 10px;font-size:.9rem}
+.tb .sw{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.tb .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+.tb .sep{flex:1}
+.cv{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair;background-color:#fff;background-image:linear-gradient(#dbe3f5 1px,transparent 1px),linear-gradient(90deg,#dbe3f5 1px,transparent 1px);background-size:24px 24px}
+.pad.tall .cv{height:560px}
+</style></head><body><main>
+<h1>Теорема косинусів</h1>
+<div style="display:none"><button class="flash" id="flash"></button><div class="nav"><button id="prev"></button><span id="fn"></span><button id="next"></button></div></div>
+<h2>1. Оберіть правильну формулу</h2><div id="f1"></div>
+<h2>2. Знайдіть сторону</h2><div id="f2"></div>
+<h2>3. Кути трикутника</h2><div id="f3"></div>
+<h2>4. Вид трикутника</h2><div id="f4"></div>
+<h2>5. Знайди помилку</h2><p class="hint">Натисни на перший крок, у якому допущено помилку.</p><div id="err"></div>
+<h2>6. Знайди пари</h2><p class="hint">Тут <b>C</b> — кут між сторонами <b>a</b> і <b>b</b>. З’єднай дані трикутника з довжиною третьої сторони: натисни одну картку, потім другу. Щоб розірвати пару, натисни на неї ще раз.</p><div class="q" id="pairbox"><div class="pairs" id="pairs"></div></div>
+<button class="main" id="done">Завершити тест</button><p id="msg" role="status"></p>
+<section id="result" aria-live="polite"></section>
+</main>
+<script>
+const m=s=>'\\('+s+'\\)';
+const NS='http://www.w3.org/2000/svg';
+function s(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
+function fig(o){
+ const [a,b,c]=o.abc,ca=(b*b+c*c-a*a)/(2*b*c),sa=Math.sqrt(1-ca*ca);
+ const R=[[0,0],[c,0],[b*ca,b*sa]];
+ const minx=Math.min(0,R[2][0]),maxx=Math.max(c,R[2][0]),maxy=b*sa;
+ const k=Math.min(220/(maxx-minx),130/maxy);
+ const P=R.map(([x,y])=>[40+(x-minx)*k,185-y*k]);
+ const g=s('svg',{class:'circ',viewBox:'0 0 300 230',role:'img','aria-label':'Трикутник '+o.v.join('')});g.style.maxWidth='300px';
+ s('path',{d:'M'+P.map(p=>p.join(' ')).join(' L')+' Z',style:'fill:var(--card);stroke:var(--ink);stroke-width:2'},g);
+ const cen=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+ const push=(p,d)=>{const dx=p[0]-cen[0],dy=p[1]-cen[1],l=Math.hypot(dx,dy);return [p[0]+dx/l*d,p[1]+dy/l*d]};
+ P.forEach((p,i)=>{const q=push(p,16);s('text',{x:q[0],y:q[1]+5,'text-anchor':'middle'},g).textContent=o.v[i]});
+ [[1,2],[0,2],[0,1]].forEach(([i,j],t)=>{const mid=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2];const q=push(mid,15);s('text',{x:q[0],y:q[1]+5,'text-anchor':'middle'},g).textContent=o.s[t]});
+ if(o.arc!=null){const i=o.arc,p=P[i],n1=P[(i+1)%3],n2=P[(i+2)%3];
+  const u=n=>{const dx=n[0]-p[0],dy=n[1]-p[1],l=Math.hypot(dx,dy);return [dx/l,dy/l]};const u1=u(n1),u2=u(n2);
+  if(o.right){const d=16;s('path',{d:'M'+(p[0]+u1[0]*d)+' '+(p[1]+u1[1]*d)+' L'+(p[0]+(u1[0]+u2[0])*d)+' '+(p[1]+(u1[1]+u2[1])*d)+' L'+(p[0]+u2[0]*d)+' '+(p[1]+u2[1]*d),style:'fill:none;stroke:var(--ink);stroke-width:1.5'},g)}
+  else{const r=24;const a1=Math.atan2(u1[1],u1[0]),a2=Math.atan2(u2[1],u2[0]);let df=a2-a1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;
+   s('path',{d:'M'+(p[0]+u1[0]*r)+' '+(p[1]+u1[1]*r)+' A'+r+' '+r+' 0 0 '+(df>0?1:0)+' '+(p[0]+u2[0]*r)+' '+(p[1]+u2[1]*r),style:'fill:none;stroke:var(--acc);stroke-width:2'},g);
+   const bx=u1[0]+u2[0],by=u1[1]+u2[1],bl=Math.hypot(bx,by)||1;
+   if(o.at)s('text',{x:p[0]+bx/bl*(r+22),y:p[1]+by/bl*(r+22)+5,'text-anchor':'middle',style:'fill:var(--acc)'},g).textContent=o.at}}
+ return g}
+const V=['A','B','C'];
+const cards=[
+['Теорема косинусів',m('c^2=a^2+b^2-2ab\\cos C')+'<br>Квадрат сторони дорівнює сумі квадратів двох інших сторін без подвоєного добутку цих сторін на косинус кута між ними'],
+['Косинус кута через сторони',m('\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}')+'<br>Так можна знайти кут, якщо відомі три сторони'],
+['Вид трикутника за сторонами','Нехай <b>c</b> — найбільша сторона:<br>'+m('c^2<a^2+b^2')+' — гострокутний<br>'+m('c^2=a^2+b^2')+' — прямокутний<br>'+m('c^2>a^2+b^2')+' — тупокутний']];
+const err=[
+['Знайти сторону '+m('c')+', якщо '+m('a=4,\\ b=6,\\ \\angle C=60^\\circ'),[m('c^2=a^2+b^2-2ab\\cos C'),m('c^2=4^2+6^2-2\\cdot4\\cdot6\\cdot\\cos 60^\\circ'),m('\\cos60^\\circ=\\dfrac{\\sqrt3}{2}')+', тому '+m('c^2=52-24\\sqrt3')],2],
+['Визначити вид трикутника зі сторонами '+m('2,\\ 3,\\ 4'),[m('\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}'),m('\\cos C=\\dfrac{4+9-16}{2\\cdot2\\cdot3}=-\\dfrac14'),'Косинус від’ємний, отже кут '+m('C')+' гострий і трикутник гострокутний'],2]];
+const pairData=[['\\begin{array}{c}a=6,\\ b=4\\\\ C=60^\\circ\\end{array}','c=2\\sqrt7'],['\\begin{array}{c}a=1,\\ b=2\\\\ C=60^\\circ\\end{array}','c=\\sqrt3'],['\\begin{array}{c}a=2,\\ b=2\\\\ C=90^\\circ\\end{array}','c=2\\sqrt2'],['\\begin{array}{c}a=3,\\ b=3\\\\ C=120^\\circ\\end{array}','c=3\\sqrt3'],['\\begin{array}{c}a=5,\\ b=5\\\\ C=60^\\circ\\end{array}','c=5']];
+const order=[[0,0],[3,1],[1,0],[4,1],[2,0],[0,1],[3,0],[2,1],[4,0],[1,1]];
+const $=id=>document.getElementById(id);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
+function typeset(e){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear([e]);MathJax.typesetPromise([e])}}
+let fi=0,flipped=false,finished=false;
+function showCard(){const f=$('flash');if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([f]);f.innerHTML=cards[fi][flipped?1:0];f.className='flash'+(flipped?' back':'');$('fn').textContent=(fi+1)+' / '+cards.length;typeset(f)}
+$('flash').onclick=()=>{flipped=!flipped;showCard()};
+$('prev').onclick=()=>{fi=(fi+cards.length-1)%cards.length;flipped=false;showCard()};
+$('next').onclick=()=>{fi=(fi+1)%cards.length;flipped=false;showCard()};
+const tasks=[];let n=0;
+function choice(box,title,labels,right,cls,section){
+ const num=++n,q=el('div','q');q.append(el('div','num','Завдання '+num),el('div','',title));
+ const g=el('div',cls),t={num,section,right,pick:null,q};
+ labels.forEach((l,i)=>{const b=el('button','',l);b.setAttribute('aria-pressed','false');b.onclick=()=>{t.pick=i;[...g.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i))};g.append(b)});
+ q.append(g);$(box).append(q);tasks.push(t)}
+
+const F=(box,q,o,r,sec,f,cls)=>{choice(box,q,o.map(x=>x[0]=='#'?x.slice(1):m(x)),r,cls||'opts',sec);if(f){const qq=tasks[tasks.length-1].q;qq.insertBefore(f(),qq.lastChild)}};
+const f567={abc:[5,6,7],v:V,s:['a','b','c']};
+const FM=(extra)=>()=>fig(Object.assign({},f567,extra));
+F('f1','Яка формула правильна для сторони '+m('c')+'?',['c^2=a^2+b^2-2ab\\cos C','c^2=a^2+b^2+2ab\\cos C','c^2=a^2+b^2-2ab\\cos A','c=a^2+b^2-2ab\\cos C'],0,'формула',FM({arc:2,at:'γ'}),'steps');
+F('f1','Яка формула правильна для сторони '+m('a')+'?',['a^2=b^2+c^2-2bc\\cos B','a^2=b^2+c^2+2bc\\cos A','a^2=b^2+c^2-2bc\\cos A','a^2=b^2-c^2-2bc\\cos A'],2,'формула',FM({arc:0,at:'α'}),'steps');
+F('f1','Яка формула правильна для сторони '+m('MN')+'?',['\\small MN^2=MK^2+NK^2-2MK\\cdot NK\\cos M','\\small MN^2=MK^2+NK^2+2MK\\cdot NK\\cos K','\\small MK^2=MN^2+NK^2-2MN\\cdot NK\\cos K','\\small MN^2=MK^2+NK^2-2MK\\cdot NK\\cos K'],3,'формула',()=>fig({abc:[5,6,7],v:['M','N','K'],s:['NK','MK','MN'],arc:2,at:''}),'steps');
+F('f1','Яка формула правильна для '+m('\\cos B')+'?',['\\cos B=\\dfrac{a^2+b^2-c^2}{2ab}','\\cos B=\\dfrac{a^2+c^2-b^2}{2ac}','\\cos B=\\dfrac{b^2+c^2-a^2}{2bc}','\\cos B=\\dfrac{a^2+c^2+b^2}{2ac}'],1,'формула',FM({arc:1,at:'β'}),'steps');
+F('f1','Яка формула правильна для сторони '+m('b')+'?',['b^2=a^2+c^2-2ac\\cos B','b^2=a^2+c^2-2ac\\cos A','b^2=a^2+c^2+2ac\\cos B','b^2=a^2+c^2-2ab\\cos B'],0,'формула',FM({arc:1,at:'β'}),'steps');
+F('f1','Кут '+m('C')+' прямий. У що перетворюється теорема косинусів для сторони '+m('c')+'?',['c^2=a^2+b^2-ab','c^2=a^2-b^2','c^2=a^2+b^2','c^2=2ab'],2,'формула',()=>fig({abc:[3,4,5],v:V,s:['a','b','c'],arc:2,right:true}),'steps');
+F('f2','Знайдіть сторону '+m('x')+'.',['7','\\sqrt{19}','\\sqrt{34}','4'],1,'сторона',()=>fig({abc:[3,5,Math.sqrt(19)],v:V,s:['3','5','x'],arc:2,at:'60°'}));
+F('f2','Знайдіть сторону '+m('x')+'.',['\\sqrt{76}','12','16','14'],3,'сторона',()=>fig({abc:[14,6,10],v:V,s:['x','6','10'],arc:0,at:'120°'}));
+F('f2','Знайдіть сторону '+m('x')+'.',['\\sqrt{129}','13','7','3'],2,'сторона',()=>fig({abc:[5,8,7],v:V,s:['5','8','x'],arc:2,at:'60°'}));
+F('f2','Знайдіть сторону '+m('x')+'.',['\\sqrt{13}','\\sqrt{43}','\\sqrt{73}','13'],0,'сторона',()=>fig({abc:[3*Math.SQRT2,Math.sqrt(13),5],v:V,s:['3√2','x','5'],arc:1,at:'45°'}));
+F('f3','Знайдіть '+m('\\cos C')+' (кут '+m('C')+' лежить проти сторони 7).',['\\dfrac57','\\dfrac{11}{60}','\\dfrac15','\\dfrac{37}{60}'],2,'кут',()=>fig({abc:[5,6,7],v:V,s:['5','6','7'],arc:2,at:'?'}));
+F('f3','Знайдіть '+m('\\cos C')+' (кут '+m('C')+' лежить проти сторони 6).',['\\dfrac{11}{24}','-\\dfrac{11}{24}','-\\dfrac{5}{12}','\\dfrac{5}{12}'],1,'кут',()=>fig({abc:[3,4,6],v:V,s:['3','4','6'],arc:2,at:'?'}));
+F('f3','Знайдіть кут '+m('C')+'.',['60^\\circ','120^\\circ','150^\\circ','135^\\circ'],1,'кут',()=>fig({abc:[7,8,13],v:V,s:['7','8','13'],arc:2,at:'?'}));
+F('f3','Знайдіть кут '+m('B')+'.',['30^\\circ','45^\\circ','60^\\circ','90^\\circ'],2,'кут',()=>fig({abc:[5,7,8],v:V,s:['5','7','8'],arc:1,at:'?'}));
+const TY=['#гострокутний','#прямокутний','#тупокутний','#такого трикутника не існує'];
+F('f4','Визначте вид трикутника за його сторонами.',TY,0,'вид',()=>fig({abc:[5,6,7],v:V,s:['5','6','7']}));
+F('f4','Визначте вид трикутника за його сторонами.',TY,2,'вид',()=>fig({abc:[4,5,7],v:V,s:['4','5','7']}));
+F('f4','Визначте вид трикутника за його сторонами.',TY,1,'вид',()=>fig({abc:[6,8,10],v:V,s:['6','8','10']}));
+F('f4','Чи існує трикутник зі сторонами 3, 4 і 8? Якщо так, то який він?',TY,3,'вид',null);
+
+
+
+err.forEach(x=>choice('err',x[0],x[1].map((s,i)=>'<b>Крок '+(i+1)+'.</b> '+s),x[2],'steps','знайди помилку'));
+const firstPair=n+1;n+=pairData.length;
+$('pairbox').prepend(el('div','num','Завдання '+firstPair+'–'+n));
+let sel=null,pairs=[];
+const pb=order.map(([p,s],i)=>{const b=el('button','',m(pairData[p][s])+'<span class="tag"></span>');b.onclick=()=>tap(i);$('pairs').append(b);return b});
+function tap(i){const k=pairs.findIndex(p=>p&&p.includes(i));
+ if(k>=0){pairs[k]=null;sel=null}
+ else if(sel===null||sel===i)sel=sel===i?null:i;
+ else if(order[sel][1]===order[i][1])sel=i;
+ else{let s=pairs.indexOf(null);if(s<0)s=pairs.length;pairs[s]=[sel,i];sel=null}
+ paint()}
+function paint(){pb.forEach((b,i)=>{const k=pairs.findIndex(p=>p&&p.includes(i));b.className=k>=0?'paired':sel===i?'sel':'';b.setAttribute('aria-pressed',k>=0||sel===i);b.querySelector('.tag').textContent=k>=0?'пара '+(k+1):''})}
+let warned=false;
+$('done').onclick=()=>{
+ const left=tasks.filter(t=>t.pick===null).length+pairData.length-pairs.filter(Boolean).length;
+ if(left&&!warned){warned=true;$('msg').textContent='Без відповіді: '+left+'. Натисни ще раз, щоб завершити.';return}
+ finished=true;$('msg').textContent='';let score=0;const wrong=[];
+ tasks.forEach(t=>{const ok=t.pick===t.right;ok?score++:wrong.push([t.num,t.section]);t.q.classList.add(ok?'ok':'bad');t.q.querySelector('.num').textContent+=ok?' ✓ правильно':' ✗ помилка';t.q.querySelectorAll('button').forEach(b=>b.disabled=true)});
+ pairData.forEach((_,p)=>{const pr=pairs.find(x=>x&&x.some(i=>order[i][0]===p&&order[i][1]===0));
+  const ok=!!pr&&pr.every(i=>order[i][0]===p);ok?score++:wrong.push([firstPair+p,'пари']);
+  const own=order.findIndex(o=>o[0]===p&&o[1]===0),marks=pr||[own];marks.forEach(i=>{pb[i].className=ok?'ok':'bad';pb[i].querySelector('.tag').textContent=ok?'✓':'✗'})});
+ pb.forEach(b=>b.disabled=true);$('done').style.display='none';
+ const r=$('result');r.style.display='block';
+ r.innerHTML='<h2 style="margin-top:0">Твій результат</h2><div class="score">'+score+' з '+n+'</div><p>правильно виконаних завдань</p>'+
+ (wrong.length?'<p><b>Помилки в завданнях:</b><br>'+wrong.map(w=>'№ '+w[0]+' ('+w[1]+')').join('<br>')+'</p>':'<p><b>Жодної помилки. Чудова робота!</b></p>')+
+ '<hr><p>Твоє кодове слово:</p><div class="code">КОСИНУС</div><p>Цікавий факт: слово «<b>косинус</b>» — скорочення латинського <i>complementi sinus</i>, тобто «синус доповнення». Термін <i>co-sinus</i> 1620 року ввів англійський математик Едмунд Гюнтер. Це пояснює формулу '+m('\\cos\\alpha=\\sin(90^\\circ-\\alpha)')+'.</p><p>Надішли вчителю результат і кодове слово (наприклад, знімком екрана).</p><button id="again">Пройти ще раз</button>';
+ $('again').onclick=()=>location.reload();typeset(r);r.scrollIntoView({behavior:'smooth'})};
+showCard();
+window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};
+(function(){
+const COL=['#1f2430','#2b59ff','#e5383b','#1e9e55'],TN={pen:'Ручка',mark:'Маркер',erase:'Гумка',laser:'Указка'};
+function pl(st){ // polyline for hit-test/draw of snapped shapes
+ if(!st.shape)return st.pts;
+ const sh=st.shape;if(sh.t==='line')return [sh.a,sh.b];
+ const r=[];for(let i=0;i<=48;i++){const a=i/48*2*Math.PI;r.push([sh.cx+sh.rx*Math.cos(a),sh.cy+sh.ry*Math.sin(a)])}return r}
+function dseg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function hit(st,p,r){const q=pl(st);if(q.length===1)return Math.hypot(q[0][0]-p[0],q[0][1]-p[1])<r;for(let i=1;i<q.length;i++)if(dseg(p,q[i-1],q[i])<r)return true;return false}
+function path(c,q,closed){
+ if(q.length===1){c.moveTo(q[0][0],q[0][1]);c.lineTo(q[0][0]+.01,q[0][1]);return}
+ c.moveTo(q[0][0],q[0][1]);
+ if(q.length===2){c.lineTo(q[1][0],q[1][1]);return}
+ for(let i=1;i<q.length-1;i++){const mx=(q[i][0]+q[i+1][0])/2,my=(q[i][1]+q[i+1][1])/2;c.quadraticCurveTo(q[i][0],q[i][1],mx,my)}
+ const l=q[q.length-1];c.lineTo(l[0],l[1])}
+function snapAngle(a,b){ // straighten to horizontal/vertical/45° when close, like Apple Pencil
+ const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx),step=Math.PI/4,k=Math.round(ang/step),d=Math.abs(ang-k*step);
+ if(d<7*Math.PI/180){const na=k*step;return [a[0]+len*Math.cos(na),a[1]+len*Math.sin(na)]}return b}
+function recog(pts){
+ if(pts.length<4)return null;
+ let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ const f=pts[0],l=pts[pts.length-1],gap=Math.hypot(f[0]-l[0],f[1]-l[1]);
+ if(len>90&&gap<len*.18){ // closed → ellipse
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;
+  if(rx>12&&ry>12){let dev=0;pts.forEach(p=>{const v=Math.hypot((p[0]-cx)/rx,(p[1]-cy)/ry);dev+=Math.abs(v-1)});dev/=pts.length;
+   if(dev<.17){const r=(rx+ry)/2;return Math.abs(rx-ry)<.18*r?{t:'ell',cx,cy,rx:r,ry:r}:{t:'ell',cx,cy,rx,ry}}}
+  return null}
+ return {t:'line',a:f,b:snapAngle(f,l)}}
+function sheet(host){
+ const btn=el('button','solbtn','✏️ Місце для розв’язання'),pad=el('div','pad'),tb=el('div','tb'),cv=el('canvas','cv');
+ pad.hidden=true;btn.setAttribute('aria-expanded','false');
+ let tool='pen',color=COL[0],st=[],hist=[],cur=null,hold=null,trail=[],raf=0,open=false;
+ const ctx=cv.getContext('2d'),tbtn={};
+ Object.keys(TN).forEach(k=>{const b=el('button','',TN[k]);b.onclick=()=>{tool=k;sync()};tbtn[k]=b;tb.append(b)});
+ const sw=COL.map(c=>{const b=el('button','sw');b.style.background=c;b.setAttribute('aria-label','Колір');b.onclick=()=>{color=c;if(tool==='erase'||tool==='laser')tool='pen';sync()};tb.append(b);return b});
+ tb.append(el('span','sep'));
+ const undo=el('button','','↶ Назад'),clr=el('button','','Очистити'),tall=el('button','','⇳');
+ tall.setAttribute('aria-label','Змінити висоту');
+ tb.append(undo,clr,tall);pad.append(tb,cv);host.append(btn,pad);
+ function sync(){Object.keys(tbtn).forEach(k=>tbtn[k].setAttribute('aria-pressed',k===tool));sw.forEach((b,i)=>b.setAttribute('aria-pressed',COL[i]===color&&(tool==='pen'||tool==='mark')))}
+ function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);render()}
+ function render(){
+  const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.lineCap='round';ctx.lineJoin='round';
+  st.forEach(s=>{ctx.beginPath();ctx.strokeStyle=s.color;ctx.globalAlpha=s.tool==='mark'?.35:1;ctx.lineWidth=s.tool==='mark'?18:2.8;
+   if(s.shape&&s.shape.t==='ell'){ctx.ellipse(s.shape.cx,s.shape.cy,s.shape.rx,s.shape.ry,0,0,2*Math.PI)}else path(ctx,pl(s));
+   ctx.stroke()});
+  ctx.globalAlpha=1;
+  const now=performance.now();trail=trail.filter(p=>now-p.t<650);
+  trail.forEach((p,i)=>{const a=1-(now-p.t)/650;ctx.beginPath();ctx.fillStyle='rgba(229,56,59,'+(a*.55)+')';ctx.arc(p.x,p.y,3+6*a,0,2*Math.PI);ctx.fill()});
+  if(trail.length){const p=trail[trail.length-1];ctx.beginPath();ctx.fillStyle='rgba(229,56,59,.95)';ctx.shadowColor='rgba(229,56,59,.8)';ctx.shadowBlur=14;ctx.arc(p.x,p.y,7,0,2*Math.PI);ctx.fill();ctx.shadowBlur=0}
+  if(trail.length&&!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+ function pt(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+ function save(){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()}
+ function erase(p){const n=st.length;const k=st.filter(s=>!hit(s,p,12));if(k.length!==n){st=k;render()}}
+ function arm(){clearTimeout(hold);hold=setTimeout(()=>{if(cur&&!cur.shape){const sh=recog(cur.pts);if(sh){cur.shape=sh;render()}}},520)}
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='laser'){trail.push({x:p[0],y:p[1],t:performance.now()});render();cur={laser:1};return}
+  save();
+  if(tool==='erase'){cur={erase:1};erase(p);return}
+  cur={tool,color,pts:[p],shape:null};st.push(cur);render();arm()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e);
+  if(cur.laser){trail.push({x:p[0],y:p[1],t:performance.now()});render();return}
+  if(cur.erase){erase(p);return}
+  if(cur.shape){ // keep adjusting the straightened line while the pen is still down
+   if(cur.shape.t==='line'){cur.shape.b=snapAngle(cur.shape.a,p);render()}return}
+  const l=cur.pts[cur.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<1.2)return;
+  cur.pts.push([l[0]+(p[0]-l[0])*.55,l[1]+(p[1]-l[1])*.55]);render();arm()});
+ const end=()=>{clearTimeout(hold);if(cur&&cur.pts&&cur.pts.length&&!cur.shape&&cur.tool!=='mark'){} cur=null};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ undo.onclick=()=>{if(hist.length){st=JSON.parse(hist.pop());render()}};
+ clr.onclick=()=>{if(st.length){save();st=[];render()}};
+ tall.onclick=()=>{pad.classList.toggle('tall');fit()};
+ btn.onclick=()=>{open=!open;pad.hidden=!open;btn.setAttribute('aria-expanded',open);btn.textContent=open?'Сховати місце для розв’язання':'✏️ Місце для розв’язання';if(open)fit()};
+ window.addEventListener('resize',()=>{if(open)fit()});
+ sync()}
+tasks.forEach(t=>sheet(t.q));
+sheet(document.getElementById('pairbox'));
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</body></html>
